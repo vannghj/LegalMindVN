@@ -47,6 +47,7 @@ hf_cache/
 data/raw/
 data/processed/
 datasets/
+data/
 
 # ChromaDB / Vector DB
 chroma/
@@ -67,3 +68,4 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+.claude
