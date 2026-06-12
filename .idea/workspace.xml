@@ -5,9 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a5a7b702-fb17-4922-93cd-b3593f250326" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/data/R2AIStage1DATA.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,7 +99,7 @@
       <updated>1781245414078</updated>
       <workItem from="1781245415141" duration="4529000" />
       <workItem from="1781252487882" duration="3730000" />
-      <workItem from="1781256244819" duration="11269000" />
+      <workItem from="1781256244819" duration="11966000" />
     </task>
     <servers />
   </component>
