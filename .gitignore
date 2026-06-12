@@ -1,0 +1,69 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# Model files
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.h5
+*.onnx
+*.joblib
+*.pkl
+
+# Hugging Face cache
+.cache/
+huggingface/
+hf_cache/
+
+# Data files
+data/raw/
+data/processed/
+datasets/
+
+# ChromaDB / Vector DB
+chroma/
+vectordb/
+vector_store/
+faiss_index/
+*.faiss
+
+# Outputs
+outputs/
+results/
+predictions/
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
