@@ -38,7 +38,7 @@ class HybridRetriever:
         if self.reranker is not None:
             self.reranker.release()
 
-    def search(self, query, top_k=10, candidate_k=20, rrf_k=60):
+    def search(self, query, top_k=3, candidate_k=50, rrf_k=60):
         """Two-stage: fuse (BM25 [+ dense]) -> rerank -> top_k."""
         rankings = [self.bm25.search(query, top_k=candidate_k)]
         if self.dense is not None:

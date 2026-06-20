@@ -4,8 +4,10 @@ import re
 import glob
 import json
 
-IN_DIR = os.path.join("data", "interim")
-OUT_DIR = os.path.join("data", "processed")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+IN_DIR = os.path.join(BASE_DIR, "data", "interim")
+OUT_DIR = os.path.join(BASE_DIR, "data", "processed")
 
 # --- regexes -----------------------------------------------------------------
 RE_ARTICLE = re.compile(r"^Điều\s+(\d+)\s*\.?\s*(.*)$")          # Điều 4. <title>
@@ -13,12 +15,12 @@ RE_CLAUSE = re.compile(r"^(\d+)\s*\.\s+(.*)$")                    # 10. <text>
 RE_SECTION = re.compile(r"^(Chương|Mục|Phần|PHẦN)\b")            # headings to skip
 RE_ENACT = re.compile(r"ban hành\s+(.+?)\s*[.;]")               # "...ban hành Luật X."
 # closing formula that follows the last article (stop collecting content here)
-RE_CLOSING = re.compile(r"^(Luật|Bộ luật|Nghị quyết|Pháp lệnh)\s+này\s+được\s+Quốc\s+hội")
+RE_CLOSING = re.compile(r"^Luật\s+này\s+quy định", re.I)
 
 
 def normalize(raw):
     """Split Word text into clean, non-empty paragraphs."""
-    raw = raw.replace("\x0b", "\n").replace("\x07", "\n").replace("\r", "\n")
+    raw = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "\n", raw)
     return [p.strip() for p in raw.split("\n") if p.strip()]
 
 
@@ -93,7 +95,7 @@ def parse_document(path):
     for p in paras:
         if stopped:
             break
-
+        p = p.strip()
         m_art = RE_ARTICLE.match(p)
         if m_art:
             if cur is not None:
@@ -110,8 +112,10 @@ def parse_document(path):
             continue  # document header / preamble
 
         if RE_CLOSING.match(p):
-            stopped = True
-            break
+            # chỉ stop nếu sau đó KHÔNG còn "Điều"
+            if "Điều" not in "\n".join(paras[paras.index(p):paras.index(p) + 20]):
+                stopped = True
+                break
 
         if RE_SECTION.match(p):
             close_clause()
@@ -137,11 +141,10 @@ def parse_document(path):
 
 
 def to_clause_chunks(doc_id, doc_name, articles):
-    """Clause-level chunks: one per Khoản, plus a clause=null chunk carrying the
-    article heading + chapeau (lossless)."""
     out = []
     for a in articles:
-        head = f"{a['label']}. {a['title']}".strip().rstrip(".")
+        # Remove "Điều N." prefix — keep only the title
+        head = a['title'].strip().rstrip(".")
         lead_content = "\n".join([head] + a["lead"]).strip()
         if lead_content:
             out.append({
@@ -160,11 +163,10 @@ def to_clause_chunks(doc_id, doc_name, articles):
 
 
 def to_article_docs(doc_id, doc_name, articles):
-    """Article-level records: one per Điều (the competition's retrieval unit).
-    content = heading + chapeau + every clause rendered back as 'N. ...'."""
     out = []
     for a in articles:
-        lines = [f"{a['label']}. {a['title']}".strip().rstrip(".")]
+        # Same here — start with title only, no "Điều N." prefix
+        lines = [a['title'].strip().rstrip(".")]
         lines += a["lead"]
         lines += [f"{c['num']}. {c['text']}" for c in a["clauses"]]
         out.append({

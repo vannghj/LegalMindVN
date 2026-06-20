@@ -5,7 +5,7 @@ from src.qa.submission import build_record
 
 class QAPipeline:
     def __init__(self, retriever, corpus, llm=None,
-                 n_retrieve=10, n_submit=5, max_ctx_chars=1200):
+                 n_retrieve=10, n_submit=3, max_ctx_chars=1200):
         self.retriever = retriever
         self.corpus = corpus
         self.llm = llm                 # None -> retrieval-only (empty answer)

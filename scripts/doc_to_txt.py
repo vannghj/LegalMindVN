@@ -4,8 +4,10 @@ import glob
 
 import win32com.client
 
-RAW_DIR = os.path.join("data", "raw")
-OUT_DIR = os.path.join("data", "interim")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+RAW_DIR = os.path.join(BASE_DIR, "data", "raw")
+OUT_DIR = os.path.join(BASE_DIR, "data", "interim")
 
 wdFormatText = 2          # plain text
 wdFormatUnicodeText = 7   # not used; we read Range text directly

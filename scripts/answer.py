@@ -1,4 +1,3 @@
-
 import sys
 import os
 import json
@@ -30,11 +29,14 @@ def main():
     ap.add_argument("--no-dense", action="store_true")
     ap.add_argument("--no-rerank", action="store_true")
     ap.add_argument("--n-retrieve", type=int, default=10)
-    ap.add_argument("--n-submit", type=int, default=5)
+    ap.add_argument("--n-submit", type=int, default=3)
     ap.add_argument("--model", default=None, help="override LLM model name")
     args = ap.parse_args()
 
-    corpus = Corpus.load()
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    corpus_path = os.path.join(BASE_DIR, "data", "processed", "articles.jsonl")
+    corpus = Corpus.load(corpus_path)
+
     retriever = HybridRetriever(
         corpus, use_dense=not args.no_dense, use_rerank=not args.no_rerank)
 
@@ -46,21 +48,28 @@ def main():
     pipe = QAPipeline(retriever, corpus, llm=llm,
                       n_retrieve=args.n_retrieve, n_submit=args.n_submit)
 
-    questions = [{"id": 1, "question": args.q}] if args.q else load_questions(args.inp)
-
     def progress(stage, item, arts):
         if stage == "retrieve":
             print(f"[retrieve {item['id']}] {len(arts)} articles | {item['question'][:55]}")
         elif stage == "answer":
             print(f"[answer   {item['id']}] done")
 
-    records = pipe.run_batch(questions, on_progress=progress)
-
+    # Single question
     if args.q:
+        records = pipe.run_batch([{"id": 1, "question": args.q}], on_progress=progress)
         print(json.dumps(records[0], ensure_ascii=False, indent=2))
         return
-    write_submission(records, args.out)
-    print(f"\nWrote {len(records)} records -> {args.out}")
+
+    # Batch — ghi từng record ngay sau khi xong
+    questions = load_questions(args.inp)
+    with open(args.out, "w", encoding="utf-8") as out_f:
+        for q in questions:
+            records = pipe.run_batch([q], on_progress=progress)
+            line = json.dumps(records[0], ensure_ascii=False)
+            out_f.write(line + "\n")
+            out_f.flush()
+
+    print(f"\nWrote {len(questions)} records -> {args.out}")
 
 
 if __name__ == "__main__":
