@@ -24,13 +24,29 @@ _DIEU = re.compile(r"Điều\s+(\d+)")
 EMPTY_ANSWER_PLACEHOLDER = ""
 
 
+def _normalize_answer(text: str) -> str:
+    """The grader extracts cited articles from `answer`. The LLM sometimes drops
+    the Đ diacritic when generating "NĐ-CP" (decree suffix), which breaks the
+    string match against the gold "NĐ-CP" spelling. Force it back."""
+    if not text:
+        return text
+    return text.replace("ND-CP", "NĐ-CP")
+
+
 def article_idx_from_field(field: str, corpus: Corpus) -> int | None:
-    """Map 'doc_id|doc_name|Điều 4' to a corpus index, or None on failure."""
+    """Map 'doc_id|doc_name|Điều 4' to a corpus index, or None on failure.
+
+    Note: the retrieval file (and the grader's expected format) spells decrees
+    "NĐ-CP" (with Đ), but the corpus was built with "ND-CP" (no Đ) as the key.
+    Normalize back to the corpus spelling before lookup, otherwise every decree
+    article silently fails to resolve and the answer ends up empty.
+    """
     parts = field.split("|")
     if len(parts) < 3:
         log.debug("Malformed field (expected 3 pipe-separated parts): %r", field)
         return None
     doc_id, art = parts[0], parts[2]
+    doc_id = doc_id.replace("NĐ-CP", "ND-CP")  # match corpus key spelling
     m = _DIEU.search(art)
     if not m:
         log.debug("No 'Điều N' found in field: %r", field)
@@ -169,7 +185,7 @@ def main():
             if batch_messages:
                 answers = llm.generate_batch(batch_messages, batch_size=len(batch_messages))
                 for r, ans in zip(batch_records, answers):
-                    r["answer"] = ans
+                    r["answer"] = _normalize_answer(ans)
                     out.write(json.dumps(r, ensure_ascii=False) + "\n")
                     total_written += 1
 

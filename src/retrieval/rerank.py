@@ -1,15 +1,18 @@
-
 DEFAULT_MODEL = "BAAI/bge-reranker-v2-m3"
 
 
 class Reranker:
     def __init__(self, corpus, model_name=DEFAULT_MODEL, device="auto",
-                 max_length=512, batch_size=64):
+                 max_length=1024, batch_size=32):
         self.corpus = corpus
         self.model_name = model_name
         self._device = device
-        # 512 tokens captures the article title + early clauses, where the
-        # relevance signal lives; far faster than 1024 over many candidates.
+        # Raised from 512 -> 1024: legal articles often place the operative
+        # detail a question targets (penalty amounts, deadlines, conditions)
+        # in later clauses. 512 truncated those, so the cross-encoder scored
+        # the correct article low. 1024 captures more clauses at ~2x cost on
+        # the rerank stage only (50 candidates/query). Batch lowered to 32 to
+        # keep VRAM in check at the longer sequence length.
         self.max_length = max_length
         self.batch_size = batch_size
         self._model = None

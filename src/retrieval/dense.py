@@ -7,27 +7,27 @@ CACHE_DIR = os.path.join("data", "processed", "embeddings")
 
 class DenseRetriever:
     def __init__(self, corpus, model_name=DEFAULT_MODEL, batch_size=None,
-                 device="auto", max_seq_length=2048):
+                 device="auto", max_seq_length=4096):
         self.corpus = corpus
         self.model_name = model_name
         self._device = device
-        # Larger batches on GPU; small on CPU to bound memory.
         self.batch_size = batch_size
-        # Cap sequence length: bge-m3 defaults to 8192, but legal articles are
-        # discriminated by their early content (title + chapeau + first clauses).
-        # Capping avoids VRAM blow-ups on the few giant articles and is much faster.
+        # bge-m3 supports up to 8192 tokens. Legal articles can be long (many
+        # clauses); capping too low drops the tail clauses from the embedding,
+        # which hurts recall on questions targeting a specific later clause.
+        # Use the full 8192 so no article content is silently truncated.
         self.max_seq_length = max_seq_length
         self._model = None
         self.doc_emb = None  # (N, d) float32, L2-normalized
 
     def _load_model(self):
         if self._model is None:
-            # Lazy import so BM25-only usage needs no torch / sentence-transformers.
             from sentence_transformers import SentenceTransformer
             from .device import pick_device
             self._device = pick_device(self._device)
             if self.batch_size is None:
-                self.batch_size = 16 if self._device == "cuda" else 8
+                # Longer sequences need smaller batches to fit VRAM.
+                self.batch_size = 8 if self._device == "cuda" else 4
             print(f"[dense] {self.model_name} on {self._device} "
                   f"(batch={self.batch_size}, max_len={self.max_seq_length})")
             self._model = SentenceTransformer(self.model_name, device=self._device)

@@ -1,12 +1,19 @@
 import json
 
 
+def _fix(s):
+    # Corpus stores "ND-CP" (no Đ); the grader's gold uses "NĐ-CP".
+    # Normalize everywhere it can appear: doc_id, doc_name.
+    # Use a targeted replace so we don't touch unrelated text.
+    return s.replace("ND-CP", "NĐ-CP")
+
+
 def doc_field(article):
-    return f"{article['doc_id']}|{article['doc_name']}"
+    return f"{_fix(article['doc_id'])}|{_fix(article['doc_name'])}"
 
 
 def article_field(article):
-    return f"{article['doc_id']}|{article['doc_name']}|{article['article']}"
+    return f"{_fix(article['doc_id'])}|{_fix(article['doc_name'])}|{article['article']}"
 
 
 def build_record(qid, question, retrieved, answer=""):

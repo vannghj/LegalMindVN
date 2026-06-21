@@ -5,19 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a5a7b702-fb17-4922-93cd-b3593f250326" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/check_coverage.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/check_format.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/inspect_data.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/jsonl_to_json.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/audit_doc_names.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fix_doc_name.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/json_to_jsonl.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/answer.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/answer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/chunk_laws.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/chunk_laws.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/doc_to_txt.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/doc_to_txt.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/generate_answers.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/generate_answers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qa/llm.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qa/llm.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/qa/pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qa/pipeline.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/qa/prompt.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qa/prompt.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/retrieval/hybrid.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/retrieval/hybrid.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/qa/submission.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qa/submission.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/retrieval/dense.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/retrieval/dense.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/retrieval/rerank.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/retrieval/rerank.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,42 +62,48 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.answer.executor&quot;: &quot;Run&quot;,
-    &quot;Python.build_index.executor&quot;: &quot;Run&quot;,
-    &quot;Python.check_coverage.executor&quot;: &quot;Run&quot;,
-    &quot;Python.check_format.executor&quot;: &quot;Run&quot;,
-    &quot;Python.chunk_laws.executor&quot;: &quot;Run&quot;,
-    &quot;Python.corpus.executor&quot;: &quot;Run&quot;,
-    &quot;Python.doc_to_txt.executor&quot;: &quot;Run&quot;,
-    &quot;Python.inspect_data.executor&quot;: &quot;Run&quot;,
-    &quot;Python.jsonl_to_json.executor&quot;: &quot;Run&quot;,
-    &quot;Python.submission.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/AI/LegalMind VN&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.answer.executor": "Run",
+    "Python.audit_doc_names.executor": "Run",
+    "Python.build_index.executor": "Run",
+    "Python.check_coverage.executor": "Run",
+    "Python.check_format.executor": "Run",
+    "Python.chunk_laws.executor": "Run",
+    "Python.corpus.executor": "Run",
+    "Python.doc_to_txt.executor": "Run",
+    "Python.fix_doc_name.executor": "Run",
+    "Python.fix_retrieval_doc_name.executor": "Run",
+    "Python.inspect_data.executor": "Run",
+    "Python.json_to_jsonl.executor": "Run",
+    "Python.jsonl_to_json.executor": "Run",
+    "Python.submission.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/AI/LegalMind VN/data/raw",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\AI\LegalMind VN" />
       <recent name="C:\AI\LegalMind VN\data\raw" />
+      <recent name="C:\AI\LegalMind VN\data" />
+      <recent name="C:\AI\LegalMind VN" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\AI\LegalMind VN" />
       <recent name="C:\AI\LegalMind VN\data" />
     </key>
   </component>
@@ -125,32 +130,25 @@
       <workItem from="1781509568277" duration="20267000" />
       <workItem from="1781946712630" duration="667000" />
       <workItem from="1781951058988" duration="131000" />
-      <workItem from="1781951365709" duration="2475000" />
+      <workItem from="1781951365709" duration="17430000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/scripts/build_index.py</url>
-          <line>1</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
-  </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/LegalMind_VN$build_index.coverage" NAME="build_index Coverage Results" MODIFIED="1781953143596" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
     <SUITE FILE_PATH="coverage/LegalMind_VN$submission.coverage" NAME="submission Coverage Results" MODIFIED="1781449483572" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qa" />
-    <SUITE FILE_PATH="coverage/LegalMind_VN$check_coverage.coverage" NAME="check_coverage Coverage Results" MODIFIED="1781510809632" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/LegalMind_VN$chunk_laws.coverage" NAME="chunk_laws Coverage Results" MODIFIED="1781953160397" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/LegalMind_VN$jsonl_to_json.coverage" NAME="jsonl_to_json Coverage Results" MODIFIED="1781628223694" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/LegalMind_VN$doc_to_txt.coverage" NAME="doc_to_txt Coverage Results" MODIFIED="1781952753449" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/LegalMind_VN$chunk_laws.coverage" NAME="chunk_laws Coverage Results" MODIFIED="1782036820805" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/LegalMind_VN$jsonl_to_json.coverage" NAME="jsonl_to_json Coverage Results" MODIFIED="1781956103122" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/LegalMind_VN$check_format.coverage" NAME="check_format Coverage Results" MODIFIED="1781510793121" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/LegalMind_VN$build_index.coverage" NAME="build_index Coverage Results" MODIFIED="1782036842559" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/LegalMind_VN$check_coverage.coverage" NAME="check_coverage Coverage Results" MODIFIED="1781510809632" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/LegalMind_VN$json_to_jsonl.coverage" NAME="json_to_jsonl Coverage Results" MODIFIED="1781956178771" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/LegalMind_VN$doc_to_txt.coverage" NAME="doc_to_txt Coverage Results" MODIFIED="1782036808807" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/LegalMind_VN$fix_doc_name.coverage" NAME="fix_doc_name Coverage Results" MODIFIED="1782037729400" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/LegalMind_VN$audit_doc_names.coverage" NAME="audit_doc_names Coverage Results" MODIFIED="1781976775770" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/LegalMind_VN$fix_retrieval_doc_name.coverage" NAME="fix_retrieval_doc_name Coverage Results" MODIFIED="1781977202819" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/LegalMind_VN$corpus.coverage" NAME="corpus Coverage Results" MODIFIED="1781953048637" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/retrieval" />
     <SUITE FILE_PATH="coverage/LegalMind_VN$answer.coverage" NAME="answer Coverage Results" MODIFIED="1781449996090" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
     <SUITE FILE_PATH="coverage/LegalMind_VN$inspect_data.coverage" NAME="inspect_data Coverage Results" MODIFIED="1781511607830" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />

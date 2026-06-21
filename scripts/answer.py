@@ -20,6 +20,11 @@ def load_questions(path):
         return [json.loads(line) for line in f if line.strip()]
 
 
+def chunked(seq, size):
+    for i in range(0, len(seq), size):
+        yield seq[i:i + size]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="inp", help="test questions (jsonl / json array)")
@@ -28,8 +33,10 @@ def main():
     ap.add_argument("--no-llm", action="store_true", help="retrieval only, empty answer")
     ap.add_argument("--no-dense", action="store_true")
     ap.add_argument("--no-rerank", action="store_true")
-    ap.add_argument("--n-retrieve", type=int, default=10)
-    ap.add_argument("--n-submit", type=int, default=3)
+    ap.add_argument("--n-retrieve", type=int, default=20)
+    ap.add_argument("--n-submit", type=int, default=6)
+    ap.add_argument("--batch", type=int, default=100,
+                    help="questions per two-phase batch (retrieve-all then answer-all)")
     ap.add_argument("--model", default=None, help="override LLM model name")
     args = ap.parse_args()
 
@@ -60,16 +67,22 @@ def main():
         print(json.dumps(records[0], ensure_ascii=False, indent=2))
         return
 
-    # Batch — ghi từng record ngay sau khi xong
+    # Batch. run_batch is two-phase (retrieve-all -> release retriever -> answer-all),
+    # so we feed it whole chunks instead of one question at a time. Feeding one at a
+    # time would reload/release the models 2000x and be extremely slow. We still
+    # flush after each chunk so a crash loses at most one chunk of work.
     questions = load_questions(args.inp)
+    written = 0
     with open(args.out, "w", encoding="utf-8") as out_f:
-        for q in questions:
-            records = pipe.run_batch([q], on_progress=progress)
-            line = json.dumps(records[0], ensure_ascii=False)
-            out_f.write(line + "\n")
+        for batch in chunked(questions, args.batch):
+            records = pipe.run_batch(batch, on_progress=progress)
+            for r in records:
+                out_f.write(json.dumps(r, ensure_ascii=False) + "\n")
             out_f.flush()
+            written += len(records)
+            print(f"  -> flushed {written}/{len(questions)}")
 
-    print(f"\nWrote {len(questions)} records -> {args.out}")
+    print(f"\nWrote {written} records -> {args.out}")
 
 
 if __name__ == "__main__":
